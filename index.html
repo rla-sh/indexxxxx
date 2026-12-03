@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notice The Unnoticed</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cossette+Texte:wght@400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: auto;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Cossette Texte', sans-serif;
+  font-weight: 400;
+  color: #ffffff;
+  background: transparent;
+  isolation: isolate;
+}
+
+/* BACKGROUND */
+
+#background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    112deg,
+    #A95059 0%,
+    #37245F 25%,
+    #2A2059 50%,
+    #211C53 75%,
+    #171647 100%
+  );
+  pointer-events: none;
+}
+
+/* APARTMENT */
+
+#apartment-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#apartment-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.apartment-window {
+  pointer-events: all;
+  cursor: default;
+}
+
+/* TITLE */
+
+.title-bg {
+  position: fixed;
+  top: 3.9vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40.5vw;
+  max-width: 642px;
+  height: 7vh;
+  background-color: #121212;
+  mix-blend-mode: overlay;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.title-text {
+  position: fixed;
+  top: 3.9vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40.5vw;
+  max-width: 642px;
+  height: 7vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cossette Texte', sans-serif;
+  font-size: clamp(28px, 4vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+  color: #ffffff;
+  white-space: nowrap;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* DATE BAR */
+
+.date-bg {
+  position: fixed;
+  left: 2.45vw;
+  right: 2.45vw;
+  bottom: 2.45vh;
+  height: 5.05vh;
+  background-color: #121212;
+  mix-blend-mode: overlay;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.date-track {
+  position: fixed;
+  left: 2.45vw;
+  right: 2.45vw;
+  bottom: 2.45vh;
+  height: 5.05vh;
+  display: grid;
+  grid-template-columns: repeat(31, minmax(0, 1fr));
+  align-items: stretch;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.date-highlight {
+  position: absolute;
+  top: 15%;
+  bottom: 15%;
+  left: 0;
+  width: calc(100% / 31);
+  background-color: #ffffff;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.date-number {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cossette Texte', sans-serif;
+  font-size: clamp(12px, 1.5vw, 24px);
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  z-index: 1;
+}
+
+.date-number.active {
+  color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+/* SCROLL */
+
+#scroll-space {
+  width: 1px;
+  height: 100vh;
+  pointer-events: none;
+}
+
+/* ARTICLE */
+
+#article-layer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+#article-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 8, 17, 0.88);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#article-copy {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(760px, 78vw);
+  max-height: 78vh;
+  overflow-y: auto;
+  color: #ffffff;
+  z-index: 1;
+  pointer-events: none;
+  font-family: 'Cossette Texte', sans-serif;
+  font-weight: 400;
+}
+
+.article-kicker {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  margin-bottom: 26px;
+  opacity: 0.7;
+}
+
+.article-title {
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 42px;
+}
+
+.article-body {
+  font-size: clamp(15px, 1.5vw, 21px);
+  line-height: 1.9;
+}
+
+.article-body p {
+  margin-bottom: 24px;
+}
+
+.article-body strong {
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.article-quote {
+  margin: 36px 0;
+  padding-left: 18px;
+  border-left: 2px solid #ffffff;
+}
+
+.article-ending {
+  margin-top: 55px;
+  font-size: clamp(19px, 2vw, 27px);
+  line-height: 1.8;
+}
+
+.article-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 45px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,0.35);
+  font-size: 12px;
+}
+
+.article-sources a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  pointer-events: auto;
+}
+
+/* WORD CANVAS */
+
+#word-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+/* ARTICLE UI */
+
+#article-ui {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 5vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+#article-instruction {
+  font-size: 13px;
+  color: #ffffff;
+  opacity: 0.8;
+  text-align: center;
+}
+
+#continue-button {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.8);
+  padding: 12px 30px;
+  color: #ffffff;
+  font-family: 'Cossette Texte', sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+  .title-bg,
+  .title-text {
+    width: 86vw;
+    max-width: none;
+    height: 7vh;
+    top: 3vh;
+  }
+
+  .title-text {
+    font-size: 6vw;
+  }
+
+  .date-bg,
+  .date-track {
+    left: 2.5vw;
+    right: 2.5vw;
+    bottom: 2.5vh;
+    height: 5.5vh;
+  }
+
+  .date-number {
+    font-size: clamp(10px, 2.3vw, 16px);
+  }
+
+  #article-copy {
+    width: 86vw;
+    max-height: 72vh;
+  }
+
+  .article-title {
+    font-size: 28px;
+    margin-bottom: 25px;
+  }
+
+  .article-body {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .article-ending {
+    font-size: 19px;
+  }
+
+}
+</style>
+</head>
+
+
+<body>
+
+<div id="background"></div>
+
+
+<!-- APARTMENT -->
+
+<div id="apartment-layer">
+
+  <svg
+    id="apartment-svg"
+    viewBox="0 0 1000 560"
+    preserveAspectRatio="xMidYMid meet"
+  >
+
+    <polygon
+      id="building-side"
+      points="730,35 875,80 875,850 730,850"
+      fill="#242052"
+    />
+
+    <polygon
+      points="110,110 730,35 730,850 110,925"
+      fill="#FBE1E0"
+    />
+
+    <g id="apartment-windows"></g>
+
+  </svg>
+
+</div>
+
+<div id="scroll-space"></div>
+
+
+<!-- TITLE -->
+
+<div class="title-bg"></div>
+
+<h1 class="title-text">
+  Notice The Unnoticed
+</h1>
+
+
+<!-- DATE -->
+
+<div class="date-bg"></div>
+
+<div class="date-track" id="dateTrack"></div>
+
+
+<!-- ARTICLE -->
+
+<div id="article-layer">
+
+  <div id="article-shade"></div>
+
+  <div id="article-copy">
+
+    <div class="article-kicker">
+      SOCIAL ISOLATION / REPORT
+    </div>
+
+    <h2 class="article-title">
+      닫힌 창 너머의 사람들
+    </h2>
+
+    <div class="article-body">
+
+      <p>
+        2024년 고독사 사망자는
+        <strong>3,924명</strong>으로 집계됐다.
+        전년보다 263명, 7.2% 증가한 수치다.
+      </p>
+
+      <p>
+        고독사가 발생한 장소 중
+        <strong>아파트는 19.7%</strong>를 차지했다.
+        수많은 사람이 같은 건물에 살고 있지만,
+        그 안의 모든 생활이 서로에게 보이는 것은 아니다.
+      </p>
+
+      <p>
+        연합뉴스는 2024년 고독사 실태조사를 보도하며
+        다음과 같이 전했다.
+      </p>
+
+      <p class="article-quote">
+        "가족이나 지인에 의한 발견 비중은 감소하는 추세였다."
+      </p>
+
+      <p>
+        사회적 고립도는 신체적·정신적 위기 상황에서
+        도움을 요청할 사람이 있는지를 살펴보는 지표다.
+      </p>
+
+      <p>
+        2025년 우리나라의 사회적 고립도는
+        <strong>33.0%</strong>였다.
+        아플 때 집안일을 부탁할 사람이나,
+        힘들 때 이야기를 나눌 상대가 없는 경우도 여기에 포함된다.
+      </p>
+
+    </div>
+
+    <div class="article-ending">
+
+      한 번의 노크가 모든 것을 바꾸지는 않는다.
+
+      <br>
+
+      알아차리는 것은 시작일 뿐이다.
+
+      <br>
+
+      그 이후에도 이어지는 관계와 관심이 필요하다.
+
+    </div>
+
+    <div class="article-sources">
+
+      <a
+        href="https://www.yna.co.kr/amp/view/AKR20251127079300530"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        연합뉴스 · 2025.11.27
+      </a>
+
+      <a
+        href="https://www.index.go.kr/unity/potal/indicator/IndexInfo.do?cdNo=210&idxCd=8080"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        지표누리 · 사회적 고립도
+      </a>
+
+    </div>
+
+  </div>
+
+  <canvas id="word-canvas"></canvas>
+
+  <div id="article-ui">
+
+    <div id="article-instruction">
+      마우스로 단어 더미를 헤집어 보세요.
+    </div>
+
+    <button id="continue-button">
+      계속하기 →
+    </button>
+
+  </div>
+
+</div>
+
+
+
+<!-- =========================================
+     CALENDAR AND BACKGROUND
+========================================= -->
+
+<script>
+
+const year = new Date().getFullYear();
+
+const daysPerMonth = Array.from(
+  { length: 12 },
+  (_, month) => new Date(year, month + 1, 0).getDate()
+);
+
+const totalDays = daysPerMonth.reduce(
+  (total, days) => total + days,
+  0
+);
+
+
+const PIXELS_PER_DAY = 600;
+const DARK_DAY_CHANCE = 0.16;
+
+const scrollSpace = document.getElementById('scroll-space');
+
+function setScrollHeight() {
+  scrollSpace.style.height =
+    `${window.innerHeight + totalDays * PIXELS_PER_DAY}px`;
+}
+
+setScrollHeight();
+
+
+const DAY_THEMES = [
+
+  [
+    ["#A95059","#37245F","#2A2059","#211C53","#171647"],
+    ["#45BDE9","#71BFC2","#88C2B1","#A8C49F","#C4C99C"],
+    ["#BCEBF8","#A1E3F4","#9CDDF1","#AEE5F3","#C5EEF5"],
+    ["#FFE0A3","#FF6848","#E84B3E","#235EC7","#173D9F"],
+    ["#A45B64","#3D2B68","#30265D","#211D58","#151443"]
+  ],
+
+  [
+    ["#AA625C","#45305D","#322451","#28214B","#171843"],
+    ["#EBC08F","#D9C5A0","#A7C2A2","#83B8B5","#73ACB9"],
+    ["#D8F0E6","#BCE7DB","#AADDE0","#BBDDDC","#DEE9D6"],
+    ["#FFD28C","#F18A62","#C75B67","#5C5FA9","#29438C"],
+    ["#855568","#4A3466","#33275A","#242051","#15183E"]
+  ],
+
+  [
+    ["#806A9A","#3A3678","#292D6A","#20255C","#151C4B"],
+    ["#4BAFCF","#70CBD1","#9AD9D8","#B1D9D2","#A6C3C2"],
+    ["#B8EAF3","#A3DFF4","#9ADAF0","#B5E5F1","#D0ECF1"],
+    ["#F8C4A6","#E98791","#9B75B7","#496AB5","#224A98"],
+    ["#766A9D","#443A78","#322D6C","#22265F","#151A4B"]
+  ],
+
+  [
+    ["#A76E68","#4D3D66","#3C335C","#2F2D53","#252346"],
+    ["#9BC8C3","#A9C5AE","#B9C5A6","#C5BE9A","#B6B8A0"],
+    ["#D6E7E4","#C8E2DF","#B8DEE0","#D1E7E0","#DDE5D5"],
+    ["#EFC69B","#D98B75","#A46D83","#586B9C","#354D80"],
+    ["#8C687A","#51456B","#40375F","#302C55","#211F43"]
+  ]
+
+];
+
+
+const DARK_THEME = [
+
+  ["#714853","#302542","#28203E","#201B39","#17152E"],
+  ["#36525F","#35565B","#3F615A","#4C6157","#4D5851"],
+  ["#556875","#4D626E","#536975","#5B6D72","#666C6A"],
+  ["#785044","#713E51","#563A60","#2D3D6A","#1F315E"],
+  ["#4A364B","#302941","#25223A","#1B1A31","#111126"]
+
+];
+
+
+function randomForDay(dayIndex, salt) {
+
+  const value = Math.sin(
+    (dayIndex + 1) * 127.1 +
+    salt * 311.7 +
+    74.7
+  ) * 43758.5453;
+
+  return value - Math.floor(value);
+
+}
+
+
+const themeCache = new Map();
+
+function getDailyTheme(dayIndex) {
+
+  if (themeCache.has(dayIndex)) {
+    return themeCache.get(dayIndex);
+  }
+
+  let selectedTheme;
+
+  if (randomForDay(dayIndex, 1) < DARK_DAY_CHANCE) {
+
+    selectedTheme = DARK_THEME;
+
+  } else {
+
+    const themeIndex = Math.floor(
+      randomForDay(dayIndex, 2) * DAY_THEMES.length
+    );
+
+    selectedTheme = DAY_THEMES[themeIndex];
+
+  }
+
+  themeCache.set(dayIndex, selectedTheme);
+
+  return selectedTheme;
+
+}
+
+
+function interpolateColor(colorA, colorB, progress) {
+
+  const a = parseInt(colorA.slice(1), 16);
+  const b = parseInt(colorB.slice(1), 16);
+
+  const r = Math.round(
+    ((a >> 16) & 255) * (1 - progress) +
+    ((b >> 16) & 255) * progress
+  );
+
+  const g = Math.round(
+    ((a >> 8) & 255) * (1 - progress) +
+    ((b >> 8) & 255) * progress
+  );
+
+  const bl = Math.round(
+    (a & 255) * (1 - progress) +
+    (b & 255) * progress
+  );
+
+  return '#' +
+    [r, g, bl]
+      .map(value => value.toString(16).padStart(2, '0'))
+      .join('');
+
+}
+
+
+const background = document.getElementById('background');
+
+function updateBackground(dayIndex, dayProgress) {
+
+  const theme = getDailyTheme(dayIndex);
+
+  const framePosition =
+    Math.max(0, Math.min(1, dayProgress)) * (theme.length - 1);
+
+  const frameIndex = Math.min(
+    theme.length - 2,
+    Math.floor(framePosition)
+  );
+
+  const progress = framePosition - frameIndex;
+
+  const currentFrame = theme[frameIndex];
+  const nextFrame = theme[frameIndex + 1];
+
+  const colors = currentFrame.map((color, index) => {
+
+    return interpolateColor(
+      color,
+      nextFrame[index],
+      progress
+    );
+
+  });
+
+  background.style.background = `
+    linear-gradient(
+      112deg,
+      ${colors[0]} 0%,
+      ${colors[1]} 25%,
+      ${colors[2]} 50%,
+      ${colors[3]} 75%,
+      ${colors[4]} 100%
+    )
+  `;
+
+}
+
+
+/* DATE BAR */
+
+const dateTrack = document.getElementById('dateTrack');
+
+let dateHighlight;
+let numberElements = [];
+
+let currentMonth = -1;
+let currentDay = -1;
+
+
+function renderMonth(month) {
+
+  const days = daysPerMonth[month];
+
+  dateTrack.innerHTML = '';
+
+  dateTrack.style.gridTemplateColumns =
+    `repeat(${days}, minmax(0, 1fr))`;
+
+  dateHighlight = document.createElement('div');
+  dateHighlight.className = 'date-highlight';
+
+  dateTrack.appendChild(dateHighlight);
+
+  numberElements = [];
+
+  for (let day = 1; day <= days; day++) {
+
+    const number = document.createElement('span');
+
+    number.className = 'date-number';
+    number.textContent = day;
+
+    dateTrack.appendChild(number);
+
+    numberElements.push(number);
+
+  }
+
+  currentMonth = month;
+  currentDay = -1;
+
+}
+
+
+function getCalendarDate(index) {
+
+  let remainingDays = index;
+
+  for (let month = 0; month < 12; month++) {
+
+    const days = daysPerMonth[month];
+
+    if (remainingDays < days) {
+
+      return {
+        month: month,
+        day: remainingDays + 1,
+        monthLength: days
+      };
+
+    }
+
+    remainingDays -= days;
+
+  }
+
+  return {
+    month: 11,
+    day: 31,
+    monthLength: daysPerMonth[11]
+  };
+
+}
+
+
+function updateDate(index) {
+
+  const date = getCalendarDate(index);
+
+  const month = date.month;
+  const day = date.day;
+  const days = date.monthLength;
+
+  if (currentMonth !== month) {
+    renderMonth(month);
+  }
+
+  if (currentDay !== day) {
+
+    numberElements.forEach(number => {
+      number.classList.remove('active');
+    });
+
+    const activeNumber = numberElements[day - 1];
+
+    if (activeNumber) {
+      activeNumber.classList.add('active');
+    }
+
+    dateHighlight.style.width = `${100 / days}%`;
+
+    dateHighlight.style.left =
+      `${((day - 1) / days) * 100}%`;
+
+    currentDay = day;
+
+  }
+
+}
+
+
+function updateScene(dayIndex, dayProgress) {
+  updateDate(dayIndex);
+  updateBackground(dayIndex, dayProgress);
+}
+
+
+/* SCROLL */
+
+let animationFrame = null;
+let isResetting = false;
+
+function handleScroll() {
+
+  animationFrame = null;
+
+  if (isResetting) return;
+
+  const scrollY = window.scrollY;
+  const maxScroll = totalDays * PIXELS_PER_DAY;
+
+  if (scrollY >= maxScroll - 1) {
+
+    updateScene(totalDays - 1, 1);
+
+    isResetting = true;
+
+    requestAnimationFrame(() => {
+
+      window.scrollTo(0, 0);
+      updateScene(0, 0);
+
+      isResetting = false;
+
+    });
+
+    return;
+
+  }
+
+  const dayIndex = Math.min(
+    totalDays - 1,
+    Math.floor(scrollY / PIXELS_PER_DAY)
+  );
+
+  const dayProgress =
+    (scrollY - dayIndex * PIXELS_PER_DAY) /
+    PIXELS_PER_DAY;
+
+  updateScene(dayIndex, dayProgress);
+
+}
+
+
+function onScroll() {
+
+  if (isResetting || animationFrame !== null) return;
+
+  animationFrame = requestAnimationFrame(handleScroll);
+
+}
+
+
+window.addEventListener(
+  'scroll',
+  onScroll,
+  { passive: true }
+);
+
+
+window.addEventListener('resize', () => {
+  setScrollHeight();
+  handleScroll();
+});
+
+
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+window.scrollTo(0, 0);
+updateScene(0, 0);
+
+</script>
+
+
+
+<!-- =========================================
+     APARTMENT WINDOWS
+========================================= -->
+
+<script>
+
+/* WINDOW SETTINGS */
+
+const WINDOW_COLUMNS = 17;
+const WINDOW_ROWS = 32;
+
+const WINDOW_WIDTH = 20;
+const WINDOW_HEIGHT = 20;
+
+const WINDOW_PITCH_X = 35.4375;
+const WINDOW_PITCH_Y = 24.5;
+
+const WINDOW_SLOPE = 0.121;
+
+const WINDOW_START_X = 126.5;
+const WINDOW_START_Y = 132;
+
+const TOTAL_WINDOWS =
+  WINDOW_COLUMNS * WINDOW_ROWS;
+
+
+// 정지 창문이 등장할 수 있는 최대 행
+const STILL_WINDOW_ROWS = 8;
+
+// 맨 위 8줄에 해당하는 창문 수
+const STILL_WINDOW_CANDIDATES =
+  WINDOW_COLUMNS * STILL_WINDOW_ROWS;
+
+
+const windowContainer = document.getElementById(
+  'apartment-windows'
+);
+
+const buildingSide = document.getElementById(
+  'building-side'
+);
+
+
+/* RANDOM FUNCTIONS */
+
+function windowRandom(index, step, salt = 0) {
+
+  const value = Math.sin(
+    (index + 1) * 127.1 +
+    (step + 17) * 311.7 +
+    salt * 74.7
+  ) * 43758.5453;
+
+  return value - Math.floor(value);
+
+}
+
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+
+function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
+
+function smooth(t) {
+  return t * t * (3 - 2 * t);
+}
+
+
+/* WINDOW BASE COLORS */
+
+// 창문마다 다른 간격과 시작 시점을 사용해 밝고 어두운 상태가
+// 한꺼번에 바뀌지 않고 각자 다른 타이밍에 전환되도록 설정
+const DAY_WINDOW_COLORS = [
+  '#E4E0D5',
+  '#DCE4DF',
+  '#E5DAD0',
+  '#DCD9E4',
+  '#E6E1D1',
+  '#D5E0DC',
+  '#E3D6D8'
+];
+
+
+function getWindowBaseColor(info, step) {
+
+  const isBright =
+    windowRandom(info.index, step, 31) < 0.48;
+
+  if (!isBright) {
+    return '#262633';
+  }
+
+  const colorIndex = Math.floor(
+    windowRandom(info.index, step, 32) *
+    DAY_WINDOW_COLORS.length
+  );
+
+  return DAY_WINDOW_COLORS[colorIndex];
+
+}
+
+
+/* =========================================
+   STILL WINDOW SELECTION
+========================================= */
+
+// 이전 버전의 선택값과 구분하기 위해 별도 키 사용
+const STORAGE_KEY = 'notice-still-window-top8';
+
+let previousStillIndex = -1;
+
+try {
+
+  const saved = sessionStorage.getItem(STORAGE_KEY);
+
+  if (saved !== null) {
+    previousStillIndex = Number(saved);
+  }
+
+} catch (error) {
+
+  previousStillIndex = -1;
+
+}
+
+
+// 반드시 맨 위 8줄 안에서만 선택
+let stillWindowIndex = Math.floor(
+  Math.random() * STILL_WINDOW_CANDIDATES
+);
+
+
+// 새로고침 시 직전 위치와 겹치지 않도록 설정
+
+if (
+  Number.isInteger(previousStillIndex) &&
+  previousStillIndex >= 0 &&
+  previousStillIndex < STILL_WINDOW_CANDIDATES &&
+  stillWindowIndex === previousStillIndex
+) {
+
+  stillWindowIndex =
+    (stillWindowIndex + 1) % STILL_WINDOW_CANDIDATES;
+
+}
+
+
+try {
+
+  sessionStorage.setItem(
+    STORAGE_KEY,
+    String(stillWindowIndex)
+  );
+
+} catch (error) {}
+
+
+/* CURTAIN / BLIND COLORS */
+
+// 채도가 낮은 뉴트럴·어스톤 계열로 구성
+const CURTAIN_COLORS = [
+  '#C5A39B', // 더스티 로즈
+  '#BDAF9B', // 웜 베이지
+  '#8F9F9B', // 세이지 그레이
+  '#929EAF', // 슬레이트 블루
+  '#A99AAA', // 더스티 라일락
+  '#B3B69B', // 올리브 그레이
+  '#C6B7A5', // 린넨
+  '#9D827D'  // 로즈 브라운
+];
+
+const BLIND_COLORS = [
+  { fill: '#D6C9B9', line: '#A99D90' },
+  { fill: '#B9C0B8', line: '#8D9990' },
+  { fill: '#B6C0C5', line: '#89979E' },
+  { fill: '#C8B8B4', line: '#9F8C88' },
+  { fill: '#B7B9A8', line: '#8D927F' },
+  { fill: '#C1B5C4', line: '#978B9C' },
+  { fill: '#C9BDA7', line: '#A1947E' }
+];
+
+
+/* CURTAIN SHAPES */
+
+function createLeftCurtain(width) {
+
+  const w = clamp(width, 0, 9);
+
+  if (w < 0.3) return '';
+
+  return `
+    M0 0
+    C${w * 0.25} 1
+     ${w * 0.65} -1
+     ${w} 1
+    L${w} 19
+    C${w * 0.7} 20
+     ${w * 0.3} 19
+     0 20
+    Z
+  `;
+
+}
+
+
+function createRightCurtain(width) {
+
+  const w = clamp(width, 0, 9);
+
+  if (w < 0.3) return '';
+
+  const start = WINDOW_WIDTH - w;
+
+  return `
+    M${WINDOW_WIDTH} 0
+    C${WINDOW_WIDTH - w * 0.25} 1
+     ${WINDOW_WIDTH - w * 0.65} -1
+     ${start} 1
+    L${start} 19
+    C${WINDOW_WIDTH - w * 0.7} 20
+     ${WINDOW_WIDTH - w * 0.3} 19
+     ${WINDOW_WIDTH} 20
+    Z
+  `;
+
+}
+
+
+function createLeftFold(width) {
+
+  if (width < 2.5) return '';
+
+  return `
+    M${width * 0.35} 1
+    C${width * 0.3} 7
+     ${width * 0.45} 13
+     ${width * 0.35} 19
+  `;
+
+}
+
+
+function createRightFold(width) {
+
+  if (width < 2.5) return '';
+
+  const x = WINDOW_WIDTH - width;
+
+  return `
+    M${x + width * 0.65} 1
+    C${x + width * 0.7} 7
+     ${x + width * 0.55} 13
+     ${x + width * 0.65} 19
+  `;
+
+}
+
+
+/* =========================================
+   PEOPLE
+========================================= */
+
+function createPerson(index) {
+
+  const mode = windowRandom(index, 19) < 0.5
+    ? 'shoulders'
+    : 'upper';
+
+
+  const shoulders = `
+
+    <path
+      d="
+        M10 1.2
+        C8.2 1.2 7.1 2.8 7.1 4.6
+        C7.1 6.1 8 7.2 9.1 7.8
+        L8.9 8.8
+        C7 9.1 5.5 10.2 4.8 11.8
+        C4.2 13.2 4.1 16 4 18.8
+        L16 18.8
+        C15.9 16 15.8 13.2 15.2 11.8
+        C14.5 10.2 13 9.1 11.1 8.8
+        L10.9 7.8
+        C12 7.2 12.9 6.1 12.9 4.6
+        C12.9 2.8 11.8 1.2 10 1.2
+        Z
+      "
+      fill="#15151F"
+    />
+
+  `;
+
+
+  const upperBody = `
+
+    <path
+      d="
+        M10 1.2
+        C8.2 1.2 7.1 2.8 7.1 4.6
+        C7.1 6.1 8 7.2 9.1 7.8
+        L8.9 8.8
+        C7 9.1 5.5 10.2 4.8 11.8
+        C4.2 13.2 4.5 15.2 5.1 16.5
+        L5.5 19.5
+        H8.1
+        L8.5 16.5
+        H11.5
+        L11.9 19.5
+        H14.5
+        L14.9 16.5
+        C15.5 15.2 15.8 13.2 15.2 11.8
+        C14.5 10.2 13 9.1 11.1 8.8
+        L10.9 7.8
+        C12 7.2 12.9 6.1 12.9 4.6
+        C12.9 2.8 11.8 1.2 10 1.2
+        Z
+      "
+      fill="#15151F"
+    />
+
+  `;
+
+
+  return {
+
+    mode,
+
+    html: `
+      <g
+        class="person-shadow"
+        opacity="0"
+        transform="translate(3,6) scale(0.7)"
+      >
+        ${mode === 'shoulders' ? shoulders : upperBody}
+      </g>
+    `
+
+  };
+
+}
+
+
+/* =========================================
+   STATIC DECORATIONS
+========================================= */
+
+function createDecoration(index) {
+
+  // 약 절반의 창문에 장식 배치
+  if (Math.random() >= 0.5) {
+    return '';
+  }
+
+  const type = Math.random() < 0.4
+    ? 'tv'
+    : 'plant';
+
+  const x = Math.random() < 0.5 ? 1 : 11;
+  const y = 1 + Math.random() * 2;
+
+  const color = '#15151F';
+
+
+  if (type === 'tv') {
+
+    return `
+      <g
+        class="static-decoration"
+        transform="translate(${x},${y})"
+        fill="${color}"
+      >
+
+        <path
+          d="
+            M1 3
+            L5 4
+            L7.5 6
+            L7.5 13
+            L5.8 14
+            L1 12.5
+            Z
+          "
+        />
+
+        <path
+          d="
+            M4 14
+            L4.8 16
+            H7
+            L7.5 15
+            H5.5
+            L5.2 14
+            Z
+          "
+        />
+
+      </g>
+    `;
+
+  }
+
+
+  const variant = Math.floor(Math.random() * 4);
+
+
+  const plantShapes = [
+
+    `
+      <path
+        d="
+          M5 14
+          C4 11 4 7 4 3
+          M5 11
+          C2 10 1 8 0.5 5
+          C3 5.2 5 7 5 10
+          M4.5 8
+          C6 5 7 3 8 1
+          C8.5 4 7 7 4.5 9
+          M5 13
+          C2.5 12 1.5 11 1 9
+          C3.5 9 5 11 5.5 13
+        "
+        fill="none"
+        stroke="${color}"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+    `,
+
+    `
+      <path
+        d="
+          M5 14
+          C5 11 5 9 5 6
+          C2 6 0.5 4 1 2
+          C4 2 5.5 4 5 7
+          C6 4 8 2 10 3
+          C10 6 8 8 5.5 8
+          C8 8 9 10 8 12
+          C6 12 5 10 5 8
+        "
+        fill="${color}"
+      />
+    `,
+
+    `
+      <path
+        d="
+          M5 15
+          C4.5 11 5 7 5 2
+          M5 10
+          C2 9 1 7 1 5
+          C3.5 5 5 7 5.5 9
+          M5 8
+          C7 7 8 5 8 3
+          C6 3 5 5 5 7
+          M4.8 12
+          C2 11 1 10 0.5 8.5
+          C3 8.5 4.5 10 5 12
+        "
+        fill="none"
+        stroke="${color}"
+        stroke-width="1.6"
+        stroke-linecap="round"
+      />
+    `,
+
+    `
+      <path
+        d="
+          M5 15
+          C5 10 5 7 5 3
+          C3 5 2 5 1 4
+          C1 2 3 1 5 4
+          C5 1 7 0 9 2
+          C8.5 4 7 5 5.5 5
+          C8 6 9 7 9 9
+          C7 10 6 8 5 7
+          L5 15
+        "
+        fill="${color}"
+      />
+    `
+
+  ];
+
+
+  const potVariation = Math.random();
+
+  let pot;
+
+  if (potVariation < 0.33) {
+
+    pot = `
+      <path d="M2 15 H8 L7 20 H3 Z" fill="${color}"/>
+    `;
+
+  } else if (potVariation < 0.66) {
+
+    pot = `
+      <path d="M1.5 15 H8.5 L7 20 H3 Z" fill="${color}"/>
+    `;
+
+  } else {
+
+    pot = `
+      <path d="M2.5 15 H7.5 L8 20 H2 Z" fill="${color}"/>
+    `;
+
+  }
+
+
+  return `
+    <g
+      class="static-decoration"
+      transform="translate(${x},${y})"
+    >
+      ${plantShapes[variant]}
+      ${pot}
+    </g>
+  `;
+
+}
+
+
+/* =========================================
+   FIXED COVER HELPERS
+========================================= */
+
+// 고정 커튼은 처음 정해진 위치를 계속 유지
+function getStaticCurtainWidths(info) {
+
+  let leftWidth = 0;
+  let rightWidth = 0;
+
+  if (
+    info.curtainMode === 'both' ||
+    info.curtainMode === 'left'
+  ) {
+    leftWidth =
+      2.5 + windowRandom(info.index, 42) * 6;
+  }
+
+  if (
+    info.curtainMode === 'both' ||
+    info.curtainMode === 'right'
+  ) {
+    rightWidth =
+      2.5 + windowRandom(info.index, 44) * 6;
+  }
+
+  return { leftWidth, rightWidth };
+
+}
+
+
+function applyCurtainWidths(info, leftWidth, rightWidth) {
+
+  info.curtainLeft.setAttribute(
+    'd',
+    createLeftCurtain(leftWidth)
+  );
+
+  info.curtainRight.setAttribute(
+    'd',
+    createRightCurtain(rightWidth)
+  );
+
+  info.curtainFoldLeft.setAttribute(
+    'd',
+    createLeftFold(leftWidth)
+  );
+
+  info.curtainFoldRight.setAttribute(
+    'd',
+    createRightFold(rightWidth)
+  );
+
+}
+
+
+function applyBlindHeight(info, height) {
+
+  info.blind.setAttribute('height', height);
+
+  const slats = [];
+
+  for (let y = 4; y < height; y += 4) {
+    slats.push(`M0 ${y} H${WINDOW_WIDTH}`);
+  }
+
+  info.blindLines.setAttribute(
+    'd',
+    slats.join(' ')
+  );
+
+  info.blindLines.setAttribute(
+    'opacity',
+    height > 3 ? 0.8 : 0
+  );
+
+}
+
+
+/* =========================================
+   WINDOW GENERATION
+========================================= */
+
+const windowObjects = [];
+
+
+function makeWindow(index, x, y) {
+
+  // 각 창문에는 블라인드 또는 커튼 중 하나만 배치
+  const coverType = windowRandom(index, 9, 4) < 0.34
+    ? 'blind'
+    : 'curtain';
+
+  const curtainColor = CURTAIN_COLORS[
+    Math.floor(
+      windowRandom(index, 1, 5) *
+      CURTAIN_COLORS.length
+    )
+  ];
+
+  const blindColor = BLIND_COLORS[
+    Math.floor(
+      windowRandom(index, 2, 6) *
+      BLIND_COLORS.length
+    )
+  ];
+
+  const curtainModes = ['both', 'left', 'right'];
+  const curtainMode = curtainModes[
+    Math.floor(
+      windowRandom(index, 8, 2) * curtainModes.length
+    )
+  ];
+
+  // 커튼 창문 중 일부는 커튼을 고정하고 내부 조명만 변화
+  const isCoverFixed =
+    coverType === 'curtain' &&
+    windowRandom(index, 10, 6) < 0.22;
+
+  const person = createPerson(index);
+  const decoration = createDecoration(index);
+
+  const coverMarkup = coverType === 'blind'
+    ? `
+        <!-- BLIND ONLY -->
+        <rect
+          class="blind-panel"
+          x="0"
+          y="0"
+          width="${WINDOW_WIDTH}"
+          height="0"
+          fill="${blindColor.fill}"
+          opacity="0.96"
+        />
+
+        <path
+          class="blind-lines"
+          d=""
+          fill="none"
+          stroke="${blindColor.line}"
+          stroke-width="0.6"
+          opacity="0"
+        />
+      `
+    : `
+        <!-- CURTAIN ONLY -->
+        <path
+          class="curtain-left"
+          d=""
+          fill="${curtainColor}"
+          opacity="0.72"
+        />
+
+        <path
+          class="curtain-fold-left"
+          d=""
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="0.4"
+          opacity="0.25"
+        />
+
+        <path
+          class="curtain-right"
+          d=""
+          fill="${curtainColor}"
+          opacity="0.72"
+        />
+
+        <path
+          class="curtain-fold-right"
+          d=""
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="0.4"
+          opacity="0.25"
+        />
+      `;
+
+
+  return `
+
+    <g
+      class="apartment-window"
+      data-index="${index}"
+      data-cover-type="${coverType}"
+      data-curtain-mode="${curtainMode}"
+      data-cover-fixed="${isCoverFixed}"
+      transform="matrix(1,-${WINDOW_SLOPE},0,1,${x},${y})"
+      role="button"
+      tabindex="0"
+      aria-label="아파트 창문"
+    >
+
+      <defs>
+        <clipPath id="window-clip-${index}">
+          <rect
+            x="0"
+            y="0"
+            width="${WINDOW_WIDTH}"
+            height="${WINDOW_HEIGHT}"
+          />
+        </clipPath>
+      </defs>
+
+
+      <g clip-path="url(#window-clip-${index})">
+
+        <!-- BASE WINDOW -->
+        <rect
+          class="window-glass"
+          width="${WINDOW_WIDTH}"
+          height="${WINDOW_HEIGHT}"
+          fill="#262633"
+        />
+
+        <!-- INTERIOR LIGHT -->
+        <rect
+          class="window-light"
+          width="${WINDOW_WIDTH}"
+          height="${WINDOW_HEIGHT}"
+          fill="#FFBD65"
+          opacity="0"
+        />
+
+        <!-- LAMP BEAM -->
+        <path
+          class="lamp-beam"
+          d="M10 7 L2 20 H18 Z"
+          fill="#FFE7A8"
+          opacity="0"
+        />
+
+        <!-- LAMP WIRE -->
+        <line
+          class="lamp-wire"
+          x1="10"
+          y1="0"
+          x2="10"
+          y2="4.5"
+          stroke="#292936"
+          stroke-width="0.65"
+          opacity="0"
+        />
+
+        <!-- LAMP -->
+        <circle
+          class="lamp-bulb"
+          cx="10"
+          cy="6"
+          r="1.6"
+          fill="#FFF0BE"
+          opacity="0"
+        />
+
+        <!-- STATIC DECORATION -->
+        ${decoration}
+
+        ${coverMarkup}
+
+        <!-- PERSON -->
+        ${person.html}
+
+      </g>
+
+      <!-- WINDOW BORDER -->
+      <rect
+        x="0"
+        y="0"
+        width="${WINDOW_WIDTH}"
+        height="${WINDOW_HEIGHT}"
+        fill="none"
+        stroke="#FBE1E0"
+        stroke-width="1"
+      />
+
+    </g>
+
+  `;
+
+}
+
+
+/* =========================================
+   WINDOW POSITION
+========================================= */
+
+let windowHTML = '';
+let index = 0;
+
+
+for (let row = 0; row < WINDOW_ROWS; row++) {
+
+  for (let col = 0; col < WINDOW_COLUMNS; col++) {
+
+    const x =
+      WINDOW_START_X +
+      col * WINDOW_PITCH_X;
+
+    const y =
+      WINDOW_START_Y +
+      row * WINDOW_PITCH_Y -
+      (x - 110) * WINDOW_SLOPE;
+
+    windowHTML += makeWindow(index, x, y);
+
+    index++;
+
+  }
+
+}
+
+
+windowContainer.innerHTML = windowHTML;
+
+
+/* =========================================
+   WINDOW OBJECTS
+========================================= */
+
+windowContainer.querySelectorAll(
+  '.apartment-window'
+).forEach((element, index) => {
+
+  const coverType = element.dataset.coverType;
+  const curtainMode = element.dataset.curtainMode;
+  const isCoverFixed = element.dataset.coverFixed === 'true';
+
+  const info = {
+
+    index,
+
+    element,
+
+    // 실내 요소의 변화 속도와 시작 시점
+    interval:
+      28 + windowRandom(index, 2) * 48,
+
+    phase:
+      windowRandom(index, 3) * 100,
+
+    // 창문 바탕색은 창문마다 다른 주기와 오프셋으로 전환
+    baseInterval:
+      42 + windowRandom(index, 15, 3) * 96,
+
+    basePhase:
+      windowRandom(index, 16, 4) * 150,
+
+    coverType,
+    curtainMode,
+    isCoverFixed,
+
+    hasLamp:
+      windowRandom(index, 6) < 0.42,
+
+    // 고정 커튼 창문은 사람 실루엣을 움직이지 않도록 제외
+    hasPerson:
+      !isCoverFixed && windowRandom(index, 7) < 0.26,
+
+    isStill:
+      index === stillWindowIndex
+
+  };
+
+
+  info.glass = element.querySelector('.window-glass');
+  info.light = element.querySelector('.window-light');
+
+  info.beam = element.querySelector('.lamp-beam');
+  info.lampWire = element.querySelector('.lamp-wire');
+  info.lampBulb = element.querySelector('.lamp-bulb');
+
+  info.blind = element.querySelector('.blind-panel');
+  info.blindLines = element.querySelector('.blind-lines');
+
+  info.curtainLeft = element.querySelector('.curtain-left');
+  info.curtainRight = element.querySelector('.curtain-right');
+
+  info.curtainFoldLeft =
+    element.querySelector('.curtain-fold-left');
+
+  info.curtainFoldRight =
+    element.querySelector('.curtain-fold-right');
+
+  info.shadow = element.querySelector('.person-shadow');
+
+
+  windowObjects.push(info);
+
+
+  // 고정 커튼 창문은 최초 위치를 한 번만 설정
+  if (info.coverType === 'curtain' && info.isCoverFixed && !info.isStill) {
+    const fixedWidths = getStaticCurtainWidths(info);
+    applyCurtainWidths(
+      info,
+      fixedWidths.leftWidth,
+      fixedWidths.rightWidth
+    );
+  }
+
+
+  // 정지 창문 클릭
+  element.addEventListener('click', () => {
+
+    if (info.isStill) {
+      openArticle();
+    }
+
+  });
+
+
+  element.addEventListener('keydown', event => {
+
+    if (
+      info.isStill &&
+      (event.key === 'Enter' || event.key === ' ')
+    ) {
+
+      event.preventDefault();
+      openArticle();
+
+    }
+
+  });
+
+});
+
+
+/* =========================================
+   WINDOW STATES
+========================================= */
+
+function getWindowState(info, step) {
+
+  const i = info.index;
+
+  const random = salt =>
+    windowRandom(i, step, salt);
+
+
+  let leftWidth = 0;
+  let rightWidth = 0;
+
+
+  // 커튼이 움직이는 창문에만 커튼 상태를 생성
+  if (info.coverType === 'curtain' && !info.isCoverFixed) {
+
+    if (
+      info.curtainMode === 'both' ||
+      info.curtainMode === 'left'
+    ) {
+
+      leftWidth = random(4) > 0.30
+        ? 2 + random(5) * 7
+        : 0;
+
+    }
+
+    if (
+      info.curtainMode === 'both' ||
+      info.curtainMode === 'right'
+    ) {
+
+      rightWidth = random(6) > 0.30
+        ? 2 + random(7) * 7
+        : 0;
+
+    }
+
+  }
+
+
+  return {
+
+    light:
+      random(1) > 0.48
+        ? 0.20 + random(2) * 0.68
+        : random(3) * 0.12,
+
+    curtainLeft: leftWidth,
+    curtainRight: rightWidth,
+
+    // 블라인드 창문에는 블라인드만 생성
+    blind:
+      info.coverType === 'blind' && random(8) > 0.48
+        ? 5 + random(9) * 19
+        : 0,
+
+    lamp:
+      info.hasLamp && random(10) > 0.45
+        ? 0.5 + random(11) * 0.5
+        : 0,
+
+    person:
+      info.hasPerson && random(12) > 0.55
+        ? 0.55 + random(13) * 0.45
+        : 0,
+
+    personX:
+      -1.5 + random(14) * 3
+
+  };
+
+}
+
+
+/* =========================================
+   WINDOW UPDATE
+========================================= */
+
+function updateOneWindow(info, scrollY, daylight, dayIndex) {
+
+  // 정지 창문은 어떤 요소도 업데이트하지 않음
+  if (info.isStill) return;
+
+
+  const timeline =
+    (scrollY + info.phase) / info.interval;
+
+  const step = Math.floor(timeline);
+
+  const rawProgress = timeline - step;
+
+  const progress = smooth(rawProgress);
+
+
+  const stateA = getWindowState(info, step);
+  const stateB = getWindowState(info, step + 1);
+
+
+  const current = {};
+
+  for (const key in stateA) {
+
+    current[key] = lerp(
+      stateA[key],
+      stateB[key],
+      progress
+    );
+
+  }
+
+
+  /* BASE WINDOW COLOR */
+
+  // 창문마다 서로 다른 주기와 시작 시점을 적용
+  // 따라서 흰색 계열과 어두운 색의 전환이 한꺼번에 일어나지 않음
+  const baseTimeline =
+    (scrollY + info.basePhase) / info.baseInterval;
+
+  const baseStep = Math.floor(baseTimeline);
+  const baseProgress = smooth(baseTimeline - baseStep);
+
+  const baseColor = interpolateColor(
+    getWindowBaseColor(info, baseStep),
+    getWindowBaseColor(info, baseStep + 1),
+    baseProgress
+  );
+
+  info.glass.setAttribute(
+    'fill',
+    baseColor
+  );
+
+
+  /* INTERIOR LIGHT */
+
+  const night = 1 - daylight;
+
+  const lightAmount = clamp(
+    current.light * (0.15 + night * 0.65),
+    0,
+    0.75
+  );
+
+  info.light.setAttribute(
+    'opacity',
+    lightAmount
+  );
+
+
+  /* LAMP */
+
+  const lampAmount =
+    current.lamp * (0.35 + night * 0.65);
+
+  info.beam.setAttribute(
+    'opacity',
+    lampAmount * 0.55
+  );
+
+  info.lampWire.setAttribute(
+    'opacity',
+    current.lamp
+  );
+
+  info.lampBulb.setAttribute(
+    'opacity',
+    lampAmount
+  );
+
+
+  /* CURTAINS */
+
+  // 일부 커튼은 고정되어 있어 내부 조명만 변화
+  if (info.coverType === 'curtain' && !info.isCoverFixed) {
+
+    applyCurtainWidths(
+      info,
+      current.curtainLeft,
+      current.curtainRight
+    );
+
+  }
+
+
+  /* BLINDS */
+
+  if (info.coverType === 'blind') {
+    applyBlindHeight(info, current.blind);
+  }
+
+
+  /* PERSON */
+
+  if (info.hasPerson) {
+
+    info.shadow.setAttribute(
+      'opacity',
+      current.person
+    );
+
+    info.shadow.setAttribute(
+      'transform',
+      `translate(${3 + current.personX},6) scale(0.7)`
+    );
+
+  }
+
+}
+
+
+/* =========================================
+   STILL WINDOW STATE
+========================================= */
+
+function setStillWindow(info) {
+
+  // 기존의 정지 창문은 기존 기능대로 완전히 고정
+  info.glass.setAttribute('fill', '#262633');
+  info.light.setAttribute('opacity', '0.04');
+
+  info.beam.setAttribute('opacity', '0');
+  info.lampWire.setAttribute('opacity', '0');
+  info.lampBulb.setAttribute('opacity', '0');
+
+
+  if (info.coverType === 'curtain') {
+
+    const staticCurtains = getStaticCurtainWidths(info);
+
+    applyCurtainWidths(
+      info,
+      staticCurtains.leftWidth,
+      staticCurtains.rightWidth
+    );
+
+  } else if (info.coverType === 'blind') {
+
+    const staticBlindHeight =
+      7 + windowRandom(info.index, 46) * 12;
+
+    applyBlindHeight(info, staticBlindHeight);
+
+  }
+
+
+  // 정지 창문에서는 사람 실루엣도 움직이지 않음
+  info.shadow.setAttribute('opacity', 0);
+
+  // TV 또는 화분은 SVG 생성 시 배치된 상태로 유지
+
+}
+
+
+/* =========================================
+   BUILDING SIDE
+========================================= */
+
+function updateBuildingSide(dayIndex, dayProgress) {
+
+  const theme = getDailyTheme(dayIndex);
+
+  const position =
+    clamp(dayProgress, 0, 1) * (theme.length - 1);
+
+  const frameIndex = Math.min(
+    theme.length - 2,
+    Math.floor(position)
+  );
+
+  const progress = position - frameIndex;
+
+  const current = theme[frameIndex][4];
+  const next = theme[frameIndex + 1][4];
+
+  const edgeColor = interpolateColor(
+    current,
+    next,
+    progress
+  );
+
+  const sideColor = interpolateColor(
+    edgeColor,
+    '#101743',
+    0.63
+  );
+
+  buildingSide.setAttribute(
+    'fill',
+    sideColor
+  );
+
+}
+
+
+/* =========================================
+   APARTMENT UPDATE
+========================================= */
+
+function updateApartment(scrollY) {
+
+  const dayIndex = Math.min(
+    totalDays - 1,
+    Math.floor(scrollY / PIXELS_PER_DAY)
+  );
+
+  const dayProgress = clamp(
+    (scrollY / PIXELS_PER_DAY) - dayIndex,
+    0,
+    1
+  );
+
+  const daylight = Math.sin(
+    dayProgress * Math.PI
+  );
+
+  updateBuildingSide(dayIndex, dayProgress);
+
+
+  windowObjects.forEach(info => {
+
+    if (info.isStill) return;
+
+    updateOneWindow(
+      info,
+      scrollY,
+      daylight,
+      dayIndex
+    );
+
+  });
+
+}
+
+
+// 정지 창문 초기 상태 설정
+
+windowObjects.forEach(info => {
+
+  if (info.isStill) {
+    setStillWindow(info);
+  }
+
+});
+
+
+/* SCROLL MOTION */
+
+let apartmentFrame = null;
+
+window.addEventListener('scroll', () => {
+
+  if (apartmentFrame !== null) return;
+
+  apartmentFrame = requestAnimationFrame(() => {
+
+    apartmentFrame = null;
+
+    updateApartment(window.scrollY);
+
+  });
+
+}, { passive: true });
+
+
+window.addEventListener('resize', () => {
+  updateApartment(window.scrollY);
+});
+
+updateApartment(window.scrollY);
+
+</script>
+
+
+
+<!-- =========================================
+     ARTICLE INTERACTION
+========================================= -->
+
+<script>
+
+const articleLayer = document.getElementById(
+  'article-layer'
+);
+
+const wordCanvas = document.getElementById(
+  'word-canvas'
+);
+
+const ctx = wordCanvas.getContext('2d');
+
+const continueButton = document.getElementById(
+  'continue-button'
+);
+
+
+let articleOpen = false;
+let savedScrollY = 0;
+let brushDistance = 0;
+let wordAnimationFrame = null;
+let canvasRatio = 1;
+
+
+const WORD_BANK = [
+
+  '사회적',
+  '고립',
+  '혼자',
+  '관계',
+  '단절',
+  '이웃',
+  '도움',
+  '안부',
+  '침묵',
+  '발견',
+  '사람',
+  '생활',
+  '연결',
+  '거리',
+  '대화',
+  '가족',
+  '시간',
+  '관심',
+  '문',
+  '기억',
+  '일상',
+  '외로움',
+  '부재',
+  '흔적',
+  '존재',
+  '아파트',
+  '창문',
+  '방',
+  '이야기',
+  '누군가',
+  '관심',
+  '응답',
+  '이웃',
+  '도움',
+  '연결',
+  '사이',
+  '안부',
+  '하루',
+  '집',
+  '사람들',
+  '고요',
+  '목소리',
+  '기다림',
+  '마음',
+  '사회',
+  '혼자서',
+  '관계망',
+  '상실',
+  '부재',
+  '생활의 흔적',
+  '관찰',
+  '시선',
+  '옆집',
+  '맞은편',
+  '문틈',
+  '불빛'
+
+];
+
+
+let wordParticles = [];
+
+
+/* WORD CLOUD */
+
+function createWordCloud() {
+
+  wordParticles = [];
+
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+
+  const centerX = width / 2;
+  const centerY = height / 2;
+
+  const wordCount = 480;
+
+
+  for (let i = 0; i < wordCount; i++) {
+
+    const angle = Math.random() * Math.PI * 2;
+
+    const radius = Math.pow(
+      Math.random(),
+      1.55
+    );
+
+    const spreadX = width * 0.49;
+    const spreadY = height * 0.53;
+
+    const x =
+      centerX +
+      Math.cos(angle) * radius * spreadX;
+
+    const y =
+      centerY +
+      Math.sin(angle) * radius * spreadY;
+
+    const word = WORD_BANK[
+      Math.floor(Math.random() * WORD_BANK.length)
+    ];
+
+    const fontSize =
+      12 + Math.random() * 9;
+
+
+    wordParticles.push({
+
+      word,
+
+      x,
+      y,
+
+      vx: 0,
+      vy: 0,
+
+      fontSize,
+
+      opacity:
+        0.62 + Math.random() * 0.38,
+
+      angle:
+        (Math.random() - 0.5) * 0.25
+
+    });
+
+  }
+
+}
+
+
+/* CANVAS */
+
+function resizeWordCanvas() {
+
+  canvasRatio = Math.min(
+    window.devicePixelRatio || 1,
+    2
+  );
+
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+
+  wordCanvas.width = width * canvasRatio;
+  wordCanvas.height = height * canvasRatio;
+
+  wordCanvas.style.width = `${width}px`;
+  wordCanvas.style.height = `${height}px`;
+
+  ctx.setTransform(
+    canvasRatio,
+    0,
+    0,
+    canvasRatio,
+    0,
+    0
+  );
+
+}
+
+
+function drawWords() {
+
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+
+  ctx.clearRect(0, 0, width, height);
+
+  ctx.globalCompositeOperation = 'source-over';
+
+
+  wordParticles.forEach(particle => {
+
+    ctx.save();
+
+    ctx.translate(
+      particle.x,
+      particle.y
+    );
+
+    ctx.rotate(particle.angle);
+
+    ctx.font =
+      `${particle.fontSize}px 'Cossette Texte', sans-serif`;
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    ctx.fillStyle =
+      `rgba(255,255,255,${particle.opacity})`;
+
+    ctx.fillText(
+      particle.word,
+      0,
+      0
+    );
+
+    ctx.restore();
+
+  });
+
+}
+
+
+/* SCATTER WORDS */
+
+function scatterWords(x, y) {
+
+  const radius = 115;
+
+  let touched = 0;
+
+
+  wordParticles.forEach(particle => {
+
+    const dx = particle.x - x;
+    const dy = particle.y - y;
+
+    const distance = Math.sqrt(
+      dx * dx + dy * dy
+    );
+
+
+    if (distance < radius) {
+
+      const force = 1 - distance / radius;
+
+      let nx;
+      let ny;
+
+
+      if (distance < 0.1) {
+
+        const randomAngle =
+          Math.random() * Math.PI * 2;
+
+        nx = Math.cos(randomAngle);
+        ny = Math.sin(randomAngle);
+
+      } else {
+
+        nx = dx / distance;
+        ny = dy / distance;
+
+      }
+
+
+      const power = force * 8.5;
+
+      particle.vx += nx * power;
+      particle.vy += ny * power;
+
+      particle.vx += -ny * force * 1.3;
+      particle.vy += nx * force * 1.3;
+
+      touched++;
+
+    }
+
+  });
+
+
+  brushDistance += touched * 3;
+
+  animateWords();
+
+}
+
+
+/* WORD PHYSICS */
+
+function animateWords() {
+
+  if (wordAnimationFrame !== null) return;
+
+
+  function update() {
+
+    wordAnimationFrame = null;
+
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    let active = false;
+
+
+    wordParticles.forEach(particle => {
+
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+
+      particle.vx *= 0.84;
+      particle.vy *= 0.84;
+
+
+      if (
+        Math.abs(particle.vx) > 0.12 ||
+        Math.abs(particle.vy) > 0.12
+      ) {
+
+        active = true;
+
+      }
+
+
+      particle.x = clamp(
+        particle.x,
+        -width * 0.15,
+        width * 1.15
+      );
+
+      particle.y = clamp(
+        particle.y,
+        -height * 0.15,
+        height * 1.15
+      );
+
+    });
+
+
+    drawWords();
+
+
+    if (active) {
+
+      wordAnimationFrame =
+        requestAnimationFrame(update);
+
+    }
+
+  }
+
+
+  wordAnimationFrame =
+    requestAnimationFrame(update);
+
+}
+
+
+/* MOUSE */
+
+function handleBrush(event) {
+
+  if (!articleOpen) return;
+
+  const rect = wordCanvas.getBoundingClientRect();
+
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  scatterWords(x, y);
+
+
+  if (brushDistance > 2300) {
+
+    continueButton.style.display = 'inline-block';
+
+  }
+
+}
+
+
+wordCanvas.addEventListener(
+  'pointermove',
+  handleBrush
+);
+
+
+/* OPEN ARTICLE */
+
+function openArticle() {
+
+  if (articleOpen) return;
+
+  articleOpen = true;
+
+  savedScrollY = window.scrollY;
+
+  brushDistance = 0;
+
+  continueButton.style.display = 'none';
+
+  articleLayer.style.display = 'block';
+
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+
+  resizeWordCanvas();
+
+  createWordCloud();
+
+  drawWords();
+
+}
+
+
+/* CLOSE ARTICLE */
+
+function closeArticle() {
+
+  articleOpen = false;
+
+
+  if (wordAnimationFrame !== null) {
+
+    cancelAnimationFrame(wordAnimationFrame);
+
+    wordAnimationFrame = null;
+
+  }
+
+
+  articleLayer.style.display = 'none';
+
+  document.documentElement.style.overflow = '';
+  document.body.style.overflow = '';
+
+  window.scrollTo(0, savedScrollY);
+
+  updateApartment(savedScrollY);
+
+}
+
+
+continueButton.addEventListener(
+  'click',
+  closeArticle
+);
+
+
+/* RESIZE */
+
+window.addEventListener('resize', () => {
+
+  if (!articleOpen) return;
+
+  resizeWordCanvas();
+
+  createWordCloud();
+
+  drawWords();
+
+});
+
+
+resizeWordCanvas();
+
+</script>
+
+</body>
+</html>
